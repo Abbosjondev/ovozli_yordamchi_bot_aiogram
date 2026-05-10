@@ -1,0 +1,63 @@
+Vazifalar:
+    Foydalanuvchidan ro'yxatdan o'tish talab qilinmaydi
+    Referal havola bo'ladi
+    Birinchi kirganda 5 ta token beradi
+    Refferal havola orqali kirganda 5 ta token qo'shimcha
+    Har bir yangi kelgan referal uchun 15 ta token beradi
+    Kunlik token va doimiy token alohida bo'ladi
+    Har bir foydalanish uchun maxsus o'lchov orqali token olinadi
+    Birinchi navbatda kunlik tokendan yechadi, keyin doimiy tokendan yecha boshlaydi
+    Maksimal tasklar soni 10
+    Kunlik token har kuni yangilanadi, ishlatsa ham ishlatmasa ham
+
+    Referal yig'ishi uchun telefon raqami kerak
+    Tarif rejalari:
+        Foydalanuvchi -> Har kuni 5 ta token
+        Tanish -> Har kuni 5 ta token,  referal uchun bonus (n)
+        Do'st -> Har kuni 5 ta token,  referal uchun bonus (n)
+        Qadrdon -> Har kuni 5 ta token,  referal uchun bonus (n)
+    Tokenni sotib olish mumkin:
+        10 ta token:
+        15 ta token:
+        20 ta token:
+        30 ta token:
+        Boshqa (min 5, max 500)
+
+Database:
+    - Users ✅
+    - Plans ✅
+    - Refferals ✅
+    - Prices ✅
+    - payments
+
+Structure of Database:
+    [ Users ]
+    - id
+    - telegram_id
+    - Fullname
+    - daily_tokens
+    - daily_token_used_at
+    - general_tokens
+    - plan_id -> Plans
+    - phone_number
+    - updated_at
+    - created_at
+
+    [Plans]
+    - id
+    - name
+    - refferal_bonus
+    - daily_tokens
+    - monthly_price
+
+    [Referrals]
+    - id
+    - inviter_id
+    - user_id
+    - created_at
+
+    [Prices]
+    - id
+    - tokens_count
+    - price
+    - created_at
